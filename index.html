@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给阿嬷的情书 - 潮汕文化在泰国</title>
+    <style>
+        :root {
+            --warm-cream: #fdf6ed;
+            --golden: #c8945c;
+            --deep-brown: #5c3d2e;
+            --soft-terracotta: #d4956b;
+            --card-bg: #fffdf8;
+            --thai-gold: #b8860b;
+            --teal-accent: #2d7d6f;
+            --text-dark: #3a2a1a;
+            --text-medium: #6b4d3a;
+            --text-light: #8b6f5c;
+            --shadow-soft: 0 4px 20px rgba(92, 61, 46, 0.10);
+            --shadow-card: 0 8px 32px rgba(92, 61, 46, 0.12);
+            --shadow-hover: 0 14px 40px rgba(92, 61, 46, 0.18);
+            --border-warm: #e8d5c4;
+            --gradient-hero: linear-gradient(175deg, #fef8f0 0%, #fdf1e3 30%, #fbe8d5 60%, #fef6ed 100%);
+            --gradient-card: linear-gradient(180deg, #fffdf8 0%, #fef9f2 100%);
+            --gradient-thai: linear-gradient(135deg, #fef9f0 0%, #fdf3e4 50%, #fef8f1 100%);
+            --font-display: 'Georgia', 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', 'KaiTi', serif;
+            --font-body: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: #fdf7f0;
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(200, 148, 92, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(180, 130, 80, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 70%, rgba(200, 150, 100, 0.04) 0%, transparent 50%);
+        }
+
+        /* ── 主容器 ── */
+        .main-container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 20px 50px;
+        }
+
+        /* ── 顶部装饰条 ── */
+        .top-ribbon {
+            text-align: center;
+            padding: 10px 0 4px;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: var(--text-light);
+            font-family: var(--font-display);
+            opacity: 0.7;
+        }
+        .top-ribbon span {
+            display: inline-block;
+            padding: 0 14px;
+            position: relative;
+        }
+        .top-ribbon span::before,
+        .top-ribbon span::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.45rem;
+            color: var(--golden);
+            opacity: 0.6;
+        }
+        .top-ribbon span::before {
+            left: -6px;
+        }
+        .top-ribbon span::after {
+            right: -6px;
+        }
+
+        /* ── 英雄区 / 电影海报 ── */
+        .hero-section {
+            margin: 18px 0 30px;
+            position: relative;
+        }
+        .poster-card {
+            background: #fffefb;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-warm);
+            transition: box-shadow 0.4s ease, transform 0.3s ease;
+        }
+        .poster-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        .poster-image-wrap {
+            flex: 0 0 280px;
+            min-height: 370px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #3a2218 0%, #5c3420 25%, #7a4a2c 50%, #5c3822 75%, #3d1f14 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .poster-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease, filter 0.5s ease;
+        }
+        .poster-image-wrap:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.08);
+        }
+        .poster-image-wrap .poster-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 15, 8, 0.55) 0%, rgba(30, 15, 8, 0.15) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .poster-image-wrap .poster-badge {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fce4c8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            z-index: 3;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .poster-info {
+            flex: 1;
+            min-width: 260px;
+            padding: 28px 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--gradient-card);
+        }
+        .poster-info .film-label {
+            font-size: 0.78rem;
+            letter-spacing: 0.2em;
+            color: var(--teal-accent);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .poster-info h1 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4a2512;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+        .poster-info h1 .subtitle {
+            display: block;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-medium);
+            letter-spacing: 0.06em;
+            margin-top: 2px;
+        }
+        .poster-info .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 4px;
+        }
+        .poster-info .tag {
+            display: inline-block;
+            background: #fef3e5;
+            color: #8b5a30;
+            padding: 5px 13px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            border: 1px solid #f0dcc6;
+            white-space: nowrap;
+        }
+
+        /* ── 引言区 ── */
+        .intro-quote {
+            background: #fffefb;
+            border-radius: 16px;
+            padding: 22px 28px;
+            margin: 0 0 28px;
+            border-left: 4px solid var(--golden);
+            box-shadow: var(--shadow-soft);
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: #5c3d2e;
+            line-height: 1.9;
+            position: relative;
+        }
+        .intro-quote::before {
+            content: '"';
+            position: absolute;
+            top: -8px;
+            left: 16px;
+            font-size: 4rem;
+            color: var(--golden);
+            opacity: 0.25;
+            font-family: Georgia, serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .intro-quote .highlight {
+            color: #b85c28;
+            font-weight: 600;
+        }
+
+        /* ── 解答区 ── */
+        .answer-block {
+            background: linear-gradient(135deg, #fefdf9 0%, #fdf6ec 100%);
+            border-radius: 18px;
+            padding: 26px 28px;
+            margin: 0 0 28px;
+            border: 1px solid #f0e2cf;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+        .answer-block .icon-big {
+            font-size: 2.6rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .answer-block h2 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: #4a2512;
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+        }
+        .answer-block p {
+            color: var(--text-medium);
+            font-size: 0.98rem;
+            line-height: 1.9;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+        .answer-block .emphasis {
+            display: inline-block;
+            background: #fff8ed;
+            padding: 3px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: #7a4220;
+            letter-spacing: 0.04em;
+            border: 1px dashed #e0c9a8;
+        }
+
+        /* ── 词汇卡片网格 ── */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: #4a2512;
+            text-align: center;
+            margin: 36px 0 18px;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--golden);
+            margin: 10px auto 0;
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin: 0 0 28px;
+        }
+        .vocab-card {
+            background: #fffefb;
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-warm);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .vocab-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+            border-color: #d4b896;
+        }
+        .vocab-card .card-emoji {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 6px;
+            transition: transform 0.35s ease;
+        }
+        .vocab-card:hover .card-emoji {
+            transform: scale(1.15) rotate(-5deg);
+        }
+        .vocab-card .card-word {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #4a2512;
+            letter-spacing: 0.05em;
+            margin-bottom: 2px;
+        }
+        .vocab-card .card-pronunciation {
+            font-size: 0.9rem;
+            color: var(--teal-accent);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+        .vocab-card .card-meaning {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            letter-spacing: 0.03em;
+        }
+        .vocab-card .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 0.7rem;
+            background: #fef3e5;
+            color: #b8783c;
+            padding: 3px 10px;
+            border-radius: 10px;
+            letter-spacing: 0.05em;
+        }
+        /* 特殊卡片：阿嬷高亮 */
+        .vocab-card.featured {
+            border: 2px solid #e0b87a;
+            background: linear-gradient(180deg, #fffef9 0%, #fef7ed 100%);
+            box-shadow: 0 6px 28px rgba(180, 120, 50, 0.18);
+        }
+        .vocab-card.featured .card-word {
+            font-size: 2rem;
+            color: #7a3b18;
+        }
+
+        /* ── 食物实图区 ── */
+        .food-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 0 0 28px;
+        }
+        .food-card {
+            background: #fffefb;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-warm);
+            transition: all 0.35s ease;
+            cursor: pointer;
+        }
+        .food-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+        .food-card .food-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #f5ebe0;
+        }
+        .food-card .food-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s ease;
+        }
+        .food-card:hover .food-img-wrap img {
+            transform: scale(1.08);
+        }
+        .food-card .food-label {
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5c3d2e;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            background: #fffefb;
+        }
+        .food-card .food-label small {
+            display: block;
+            font-weight: 400;
+            color: var(--text-light);
+            font-size: 0.78rem;
+            margin-top: 2px;
+        }
+
+        /* ── 泰语词汇区 ── */
+        .thai-section {
+            background: var(--gradient-thai);
+            border-radius: 18px;
+            padding: 24px 28px;
+            margin: 0 0 28px;
+            border: 1px solid #f0e2cf;
+            box-shadow: var(--shadow-soft);
+        }
+        .thai-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: #4a2512;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: 0.04em;
+        }
+        .thai-vocab-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+        .thai-vocab-item {
+            background: #fffefb;
+            border-radius: 12px;
+            padding: 14px 20px;
+            text-align: center;
+            border: 1px solid #eeddc8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            min-width: 130px;
+            transition: all 0.3s ease;
+        }
+        .thai-vocab-item:hover {
+            border-color: #d4b896;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .thai-vocab-item .thai-script {
+            font-size: 1.3rem;
+            color: #3a6b5e;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            margin-bottom: 2px;
+        }
+        .thai-vocab-item .thai-roman {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            letter-spacing: 0.04em;
+        }
+        .thai-vocab-item .thai-meaning {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* ── 总结区 ── */
+        .summary-block {
+            background: #fffefb;
+            border-radius: 18px;
+            padding: 26px 28px;
+            margin: 0 0 20px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-warm);
+            position: relative;
+        }
+        .summary-block .summary-icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .summary-block p {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: #4a2512;
+            line-height: 1.9;
+            letter-spacing: 0.04em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .summary-block .cta-text {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #c8945c, #b8783c);
+            color: #fff;
+            border-radius: 24px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 4px 16px rgba(160, 100, 40, 0.3);
+        }
+        .summary-block .cta-text:hover {
+            box-shadow: 0 8px 28px rgba(160, 100, 40, 0.45);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #d4a468, #c08448);
+        }
+
+        /* ── 页脚 ── */
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            padding: 16px 0;
+            opacity: 0.7;
+            font-family: var(--font-display);
+        }
+        .footer-note .divider {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--golden);
+            opacity: 0.5;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 680px) {
+            .poster-card {
+                flex-direction: column;
+            }
+            .poster-image-wrap {
+                flex: 0 0 auto;
+                width: 100%;
+                min-height: 260px;
+                max-height: 340px;
+            }
+            .poster-info {
+                padding: 20px 18px;
+            }
+            .poster-info h1 {
+                font-size: 1.5rem;
+            }
+            .poster-info h1 .subtitle {
+                font-size: 0.85rem;
+            }
+            .vocab-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            .vocab-card {
+                padding: 14px 10px;
+            }
+            .vocab-card .card-word {
+                font-size: 1.3rem;
+            }
+            .vocab-card.featured .card-word {
+                font-size: 1.6rem;
+            }
+            .food-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            .food-card .food-img-wrap {
+                height: 150px;
+            }
+            .thai-vocab-row {
+                gap: 8px;
+            }
+            .thai-vocab-item {
+                min-width: 100px;
+                padding: 10px 14px;
+            }
+            .intro-quote {
+                padding: 16px 18px;
+                font-size: 0.9rem;
+            }
+            .answer-block {
+                padding: 18px 16px;
+            }
+            .summary-block {
+                padding: 18px 16px;
+            }
+            .summary-block p {
+                font-size: 0.95rem;
+            }
+        }
+        @media (max-width: 400px) {
+            .poster-image-wrap {
+                min-height: 200px;
+                max-height: 260px;
+            }
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .vocab-card .card-word {
+                font-size: 1.1rem;
+            }
+            .vocab-card.featured .card-word {
+                font-size: 1.3rem;
+            }
+            .food-gallery {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .food-card .food-img-wrap {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- 顶部装饰 -->
+        <div class="top-ribbon">
+            <span>南洋故事 · 潮汕记忆</span>
+        </div>
+
+        <!-- 电影海报区 -->
+        <section class="hero-section">
+            <div class="poster-card">
+                <!-- 电影海报图片 -->
+                <div class="poster-image-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&h=750&fit=crop&crop=center&auto=format&q=80"
+                    alt="给阿嬷的情书 - 电影海报氛围图"
+                    loading="eager"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #3a2218 0%, #5c3420 25%, #7a4a2c 50%, #5c3822 75%, #3d1f14 100%)';this.parentElement.innerHTML+='<div style=position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fce4c8;font-family:var(--font-display);font-size:1.4rem;text-align:center;padding:20px;z-index:3;>📽️<br>给阿嬷的情书</div>';"
+                    >
+                    <div class="poster-overlay"></div>
+                    <div class="poster-badge">🎬 2024 潮汕电影</div>
+                </div>
+                <!-- 电影信息 -->
+                <div class="poster-info">
+                    <div class="film-label">◆ 近期刷屏热议 ◆</div>
+                    <h1>
+                        给阿嬷的情书
+                        <span class="subtitle">一封迟到几十年的情书</span>
+                    </h1>
+                    <div class="tag-row">
+                        <span class="tag">🎥 潮汕话对白</span>
+                        <span class="tag">🇹🇭 泰语穿插</span>
+                        <span class="tag">👵 祖孙情深</span>
+                        <span class="tag">🌏 南洋故事</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 引言 -->
+        <div class="intro-quote">
+            很多泰国朋友看完都问：<br>
+            为什么泰国人叫奶奶，也叫<span class="highlight">「阿嬷」（a-mà）</span>？
+        </div>
+
+        <!-- 解答 -->
+        <div class="answer-block">
+            <span class="icon-big">⛵</span>
+            <h2>答案很简单</h2>
+            <p>
+                泰国大量华人，是<span class="emphasis">潮汕人后代</span>。<br>
+                当年<strong>下南洋</strong>，几百万潮汕人坐船来到泰国，<br>
+                落地生根、开枝散叶。<br>
+                他们把潮汕话、潮汕习俗、潮汕称呼<strong>一起带到了泰国</strong>。
+            </p>
+        </div>
+
+        <!-- 词汇图片卡片 -->
+        <div class="section-title">📖 泰国华人圈的潮汕话</div>
+        <div class="vocab-grid">
+            <!-- 阿嬷 - 高亮 -->
+            <div class="vocab-card featured">
+                <span class="card-badge">⭐ 核心词</span>
+                <span class="card-emoji">👵</span>
+                <div class="card-word">阿嬷</div>
+                <div class="card-pronunciation">a-mà</div>
+                <div class="card-meaning">奶奶</div>
+            </div>
+            <!-- 阿公 -->
+            <div class="vocab-card">
+                <span class="card-emoji">👴</span>
+                <div class="card-word">阿公</div>
+                <div class="card-pronunciation">a-gōng</div>
+                <div class="card-meaning">爷爷</div>
+            </div>
+            <!-- 食饭 -->
+            <div class="vocab-card">
+                <span class="card-emoji">🍚</span>
+                <div class="card-word">食饭</div>
+                <div class="card-pronunciation">ji̍h-buā</div>
+                <div class="card-meaning">吃饭</div>
+            </div>
+            <!-- 下南洋 -->
+            <div class="vocab-card">
+                <span class="card-emoji">⛵</span>
+                <div class="card-word">下南洋</div>
+                <div class="card-pronunciation">Nanyang</div>
+                <div class="card-meaning">先辈移民之路</div>
+            </div>
+        </div>
+
+        <!-- 食物实图区 -->
+        <div class="section-title">🍜 潮汕与泰国的味蕾交融</div>
+        <div class="food-gallery">
+            <div class="food-card">
+                <div class="food-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&h=300&fit=crop&crop=center&auto=format&q=80"
+                    alt="潮汕牛肉粿条 / 泰国船面"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#f5ebe0,#eedcc8)';this.parentElement.innerHTML+='<div style=position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;>🍜</div>';"
+                    >
+                </div>
+                <div class="food-label">潮汕粿条 / 泰式船面<small>相似的美味，共同的根源</small></div>
+            </div>
+            <div class="food-card">
+                <div class="food-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=400&h=300&fit=crop&crop=center&auto=format&q=80"
+                    alt="潮汕工夫茶与泰式茶饮"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#f5ebe0,#eedcc8)';this.parentElement.innerHTML+='<div style=position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;>🍵</div>';"
+                    >
+                </div>
+                <div class="food-label">工夫茶文化<small>从潮汕到曼谷，茶香飘南洋</small></div>
+            </div>
+            <div class="food-card">
+                <div class="food-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop&crop=center&auto=format&q=80"
+                    alt="潮汕卤味与泰式拼盘"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#f5ebe0,#eedcc8)';this.parentElement.innerHTML+='<div style=position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;>🥘</div>';"
+                    >
+                </div>
+                <div class="food-label">潮汕卤味 / 泰式拼盘<small>卤香四溢，异乡的家乡味</small></div>
+            </div>
+        </div>
+
+        <!-- 泰语词汇区 -->
+        <div class="thai-section">
+            <h3>🇹🇭 电影中的泰语穿插</h3>
+            <div class="thai-vocab-row">
+                <div class="thai-vocab-item">
+                    <div class="thai-script">สวัสดี</div>
+                    <div class="thai-roman">sà-wàt-dee</div>
+                    <div class="thai-meaning">你好</div>
+                </div>
+                <div class="thai-vocab-item">
+                    <div class="thai-script">ขอบคุณ</div>
+                    <div class="thai-roman">kòp-kūn</div>
+                    <div class="thai-meaning">谢谢</div>
+                </div>
+                <div class="thai-vocab-item">
+                    <div class="thai-script">ยาย</div>
+                    <div class="thai-roman">yai</div>
+                    <div class="thai-meaning">奶奶（泰语）</div>
+                </div>
+                <div class="thai-vocab-item" style="border:2px dashed #e0b87a;background:#fffef9;">
+                    <div class="thai-script" style="color:#7a3b18;">阿嬷</div>
+                    <div class="thai-roman">a-mà</div>
+                    <div class="thai-meaning">华人仍习惯喊 🧡</div>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:14px;font-size:0.9rem;color:var(--text-medium);letter-spacing:0.04em;">
+                华人依然习惯喊：<strong style="color:#7a3b18;">阿嬷（a-mà）</strong>
+            </p>
+        </div>
+
+        <!-- 总结 -->
+        <div class="summary-block">
+            <span class="summary-icon">💡</span>
+            <p>
+                <strong>不是泰国人学潮汕话，</strong><br>
+                是<strong>潮汕文化早就融入泰国了</strong>。
+            </p>
+            <p style="margin-top:8px;font-size:0.95rem;color:var(--text-medium);">
+                如果你也是潮汕人、或者喜欢南洋故事，<br>
+                这部《给阿嬷的情书》，值得一看。
+            </p>
+            <a class="cta-text" href="https://movie.douban.com/subject/37028581/" target="_blank" rel="noopener noreferrer" title="查看《给阿嬷的情书》豆瓣页面">
+                🎬 了解更多关于这部电影
+            </a>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            🌏 南洋故事<span class="divider">·</span>潮汕记忆<span class="divider">·</span>文化传承
+        </div>
+
+    </div>
+</body>
+</html>
